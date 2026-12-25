@@ -272,7 +272,10 @@ function render(x) {
     '"><strong>' +
     r.status +
     "</strong>" +
-    (ng ? "检测不合格" : "检测合格") +
+    (x.model_version === "patch-screen-v2"
+      ? (ng ? "初筛疑似 · 请复核" : "低于初筛线")
+      : r.measurements.some(m => m.manual_review) ? "接近公差边界 · 请复测"
+      : ng ? "检测不合格" : "检测合格") +
     '</div><div class="stats"><div><small>' +
     metric[0] +
     "</small><b>" +
@@ -313,7 +316,7 @@ function render(x) {
     r.measurements
       .map(
         (m) =>
-          "<p>真值 " +
+          "<p>标定误差参考 " + m.calibration_proxy_mm?.toFixed(4) + " mm</p><p>真值 " +
           m.reference_mm +
           " mm　范围 " +
           m.tolerance_min_mm +

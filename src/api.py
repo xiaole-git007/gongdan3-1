@@ -218,11 +218,14 @@ def inspect(
         elif d in ("D02", "D03"):
             if d == "D02":
                 bank, t, pix = patch.load(opt)
+                if opt:
+                    version = "patch-screen-v2"
+                    t = json.loads(Path("configs/anomaly/screen.json").read_text("utf8"))["threshold"]
                 raw = patch.heatmaps([a], bank, opt)[0]
                 q = float(raw.max())
                 heat = np.clip(raw / (pix * 1.25), 0, 1)
                 np.save(out / (uid + ".npy"), raw)
-                r.update(anomaly_score=q, explanation="PatchCore 异常响应，非人工标注")
+                r.update(anomaly_score=q, explanation="高敏初筛，阳性需复核。历史回归漏检 18/118，误报 10/41" if opt else "PatchCore 异常响应，非人工标注")
             else:
                 scores, maps = cast.predict([a], opt)
                 q = float(scores[0])

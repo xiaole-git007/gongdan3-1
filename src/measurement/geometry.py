@@ -86,4 +86,16 @@ def measure(im, c, item, roi, dark, ref, lo, hi):
         cv2.polylines(
             corrected, [np.rint(pts).astype("int32")], True, (20, 215, 255), 2
         )
-    return judge(item, v, ref, lo, hi), corrected
+    result = judge(item, v, ref, lo, hi)
+    x, y, width, height = map(float, roi)
+    center = np.array([x + width / 2, y + height / 2])
+    points = center + np.array([[0, 0], [1, 0], [0, 1]])
+    world = cv2.perspectiveTransform(points[:, None], h)[:, 0]
+    scale = np.linalg.norm(world[1:] - world[0], axis=1).max()
+    proxy = float(scale * c["rms_px"])
+    check(np.isfinite(proxy) and scale > 0, "局部标定无效")
+    result.update(
+        calibration_proxy_mm=proxy,
+        manual_review=bool(proxy >= min((hi - lo) / 2, abs(v - lo), abs(v - hi))),
+    )
+    return result, corrected

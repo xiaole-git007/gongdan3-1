@@ -11,6 +11,8 @@ class Defect(BaseModel):
 
 
 class Measurement(BaseModel):
+    calibration_proxy_mm: Optional[float] = None
+    manual_review: bool = False
     item: str
     measured_mm: float
     reference_mm: float
