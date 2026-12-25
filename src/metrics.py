@@ -66,7 +66,7 @@ def detection(rows):
         TP=hits,
         FP=fp,
         FN=miss,
-        **out
+        **out,
     )
 
 
@@ -127,22 +127,6 @@ def metrics(rows):
         if gt.any():
             out["AUPRO"] = pro(gt, heat)
             out["pixel_AUROC"] = float(roc_auc_score(gt.ravel(), heat.ravel()))
-    if d == "D05" and len(set(a["condition"] for a in rows)) > 1:
-        for dom in ["source", "target"]:
-            subset = [a for a in rows if a["condition"].endswith(dom)]
-            if subset:
-                out.update(
-                    {
-                        dom + " " + k: v
-                        for k, v in metrics(
-                            [dict(a, condition=dom) for a in subset]
-                        ).items()
-                    }
-                )
-        for c in sorted(set(a["condition"] for a in rows)):
-            for k, v in metrics([a for a in rows if a["condition"] == c]).items():
-                if k in ("AUROC", "AUPRC", "recall"):
-                    out[c + " " + k] = v
     return out
 
 

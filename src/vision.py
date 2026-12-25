@@ -1,6 +1,6 @@
 import cv2, torch, numpy as np
 from torchvision.models import resnet18
-from src.prepare import *
+from src.prepare import cases
 import torch.nn.functional as F
 from sklearn.linear_model import LogisticRegression
 

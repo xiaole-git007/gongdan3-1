@@ -81,7 +81,7 @@ def visual():
                         assert 0 <= x < X <= 640 and 0 <= y < Y <= 640 and 1 <= k <= 6
                         gt["boxes"].append([x, y, X, Y, k])
                         lines.append(
-                            f"{k-1} {(x+X)/1280} {(y+Y)/1280} {(X-x)/640} {(Y-y)/640}"
+                            f"{k - 1} {(x + X) / 1280} {(y + Y) / 1280} {(X - x) / 640} {(Y - y) / 640}"
                         )
                 l = D / d / "labels" / s / (uid + ".txt")
                 l.parent.mkdir(exist_ok=True, parents=True)
