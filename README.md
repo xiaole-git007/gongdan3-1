@@ -63,3 +63,5 @@ python tests/golden/regression.py
 ## 验收状态
 
 参阅 docs/评测与误判分析.md、docs/实拍数据.md、docs/工程记录.md。当前版本供教学和人工复核。缺少工位标准件溯源、独立人工审核与正式发布验收。
+
+如需在其他目录重建训练数据，将 training-data.zip 和 vision-inspection.zip 解压到同一父目录，进入 vision-inspection 执行 python -m src.prepare，然后运行 scripts/audit.py。原始训练素材和公开实拍文件仅供本机复现，分发和再利用请核对各自许可。

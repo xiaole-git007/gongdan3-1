@@ -77,3 +77,10 @@ for line in Path("tests/golden/manifest.jsonl").read_text("utf8").splitlines():
 for folder in ["D010", "D011", "D020", "D021", "D030", "D031", "strict"]:
     assets.extend(p for p in (Path("outputs") / folder).iterdir() if p.is_file())
 pack("vision-inspection.zip", files + assets)
+
+if Path("datasets/raw/pcb.zip").exists():
+    pack(
+        "training-data.zip",
+        [Path("datasets/split_v1.csv")]
+        + [Path("datasets/raw") / name for name in ("pcb.zip", "screw.tar.xz", "cast")],
+    )
