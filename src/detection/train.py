@@ -28,11 +28,12 @@ if __name__ == "__main__":
         name="pcb_strict" if enhanced else "pcb",
         exist_ok=True,
         amp=False,
-        cache=False,
+        cache="ram" if enhanced else False,
         optimizer="AdamW",
         lr0=0.001,
         close_mosaic=4,
         verbose=False,
     )
     shutil.copy(model.trainer.best, "models/pcb_strict.pt" if enhanced else "models/pcb.pt")
+
 
