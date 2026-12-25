@@ -1,0 +1,125 @@
+import json,logging,uuid,time,threading
+from pathlib import Path
+from fastapi import FastAPI,File,Form,UploadFile,HTTPException
+from fastapi.responses import FileResponse,JSONResponse
+from fastapi.staticfiles import StaticFiles
+from .schema import Response,List,Literal
+from .measurement.calibration import calibrate,plane,check,cv2,np
+from .measurement.geometry import measure
+from .detection import model as pcb
+from .anomaly import model as patch
+from .classification import model as cast
+from .prepare import dump
+
+app=FastAPI(title='视衡 · 工单03-1',version='0.5')
+lock=threading.Lock()
+out=Path('outputs/results')
+out.mkdir(exist_ok=True,parents=True)
+logging.basicConfig(filename='outputs/service.log',level=logging.INFO,format='%(asctime)s %(message)s')
+samples={x['case_id']:x for x in map(json.loads,Path('tests/golden/manifest.jsonl').read_text('utf8').splitlines())}
+app.mount('/results',StaticFiles(directory=out),name='results')
+app.mount('/web',StaticFiles(directory='web'),name='web')
+
+@app.exception_handler(ValueError)
+@app.exception_handler(cv2.error)
+def invalid(req,exc):
+    logging.warning('E_IMAGE %s %s',req.url.path,exc)
+    return JSONResponse({'code':'E_IMAGE','detail':str(exc) if isinstance(exc,ValueError) else '图像处理失败，请检查输入和标定条件'},422)
+
+@app.get('/')
+def index():return FileResponse('web/index.html')
+@app.get('/api/report')
+def report():return FileResponse('docs/report.json')
+@app.get('/api/samples')
+def catalog():return list(samples)
+@app.get('/api/image/{sid}')
+def original(sid:str):
+    if sid not in samples:raise HTTPException(404,'样本不存在')
+    return FileResponse(samples[sid]['input_path'])
+
+def decode(file):
+    b=file.file.read(16*1024**2+1)
+    check(0<len(b)<=16*1024**2,'图片为空或超过16 MB')
+    a=cv2.imdecode(np.frombuffer(b,np.uint8),cv2.IMREAD_COLOR)
+    check(a is not None and min(a.shape[:2])>=32 and a.size<=48000000,'图片损坏、格式异常或尺寸不支持')
+    return a
+
+def write_image(name,a):
+    check(cv2.imwrite(str(out/name),a),'图像写入失败')
+    return '/results/'+name
+
+def calibration(cid):
+    check(len(cid)==32 and cid.isalnum(),'请先完成相机标定')
+    p=Path('outputs')/(cid+'.json')
+    check(p.exists(),'找不到标定记录')
+    return json.loads(p.read_text('utf8'))
+
+@app.post('/api/calibrate')
+def setup(files:List[UploadFile]=File(...),cols:int=Form(...),rows:int=Form(...),step:float=Form(...),source:str=Form(...)):
+    check(6<=len(files)<=30,'需要 6–30 张标定图')
+    c=calibrate([decode(f) for f in files],cols,rows,step,source)
+    cid=uuid.uuid4().hex
+    dump(Path('outputs')/(cid+'.json'),c)
+    return dict(calibration_id=cid,**c)
+
+@app.post('/api/preview')
+def preview(file:UploadFile=File(...),cid:str=Form(...)):
+    corrected,_=plane(decode(file),calibration(cid))
+    return dict(url=write_image(uuid.uuid4().hex+'.png',corrected))
+
+@app.post('/api/inspect',response_model=Response)
+def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:str=Form(''),file:UploadFile=File(None),optimized:bool=Form(True),
+            cid:str=Form(''),item:Literal['length','diameter','hole','spacing']=Form('length'),roi:str=Form(''),dark:bool=Form(True),
+            reference:float=Form(0),low:float=Form(0),high:float=Form(0),source:str=Form('')):
+    start=time.perf_counter()
+    d=dataset_id
+    uid=uuid.uuid4().hex
+    if file:
+        a=decode(file)
+        sample_id=sample_id or file.filename or uid
+    else:
+        check(sample_id in samples and samples[sample_id]['dataset_id']==d,'请选择对应样本或上传图片')
+        a=cv2.imread(samples[sample_id]['input_path'])
+        check(a is not None,'本地样本缺失')
+    v=a.copy()
+    opt=optimized
+    r={}
+    version='vision_v0.5' if opt else 'wo02'
+    with lock:
+        if d=='D01':
+            defects=[]
+            for x,y,X,Y,k,q in pcb.predict([a],opt)[0]:
+                if q<.25:continue
+                name=pcb.names[k-1]
+                defects.append(dict(class_name=name,bbox=[x,y,X,Y],confidence=q))
+                color=[(75,96,255),(46,190,255),(255,189,45),(193,94,255),(80,235,140),(240,115,84)][k-1]
+                cv2.rectangle(v,(int(x),int(y)),(int(X),int(Y)),color,2)
+                cv2.putText(v,f'{len(defects):02}',(int(x),max(16,int(y)-4)),0,.55,color,2,cv2.LINE_AA)
+            r.update(defects=defects,status='NG' if defects else 'OK',threshold=.25)
+        elif d in ('D02','D03'):
+            if d=='D02':
+                bank,t,pix=patch.load(opt)
+                raw=patch.heatmaps([a],bank,opt)[0]
+                q=float(raw.max())
+                heat=np.clip(raw/(pix*1.25),0,1)
+                np.save(out/(uid+'.npy'),raw)
+                r.update(anomaly_score=q,explanation='PatchCore 异常响应，非人工标注')
+            else:
+                scores,maps=cast.predict([a],opt)
+                q=float(scores[0]);t=.5
+                heat=maps[0]/max(float(maps[0].max()),1e-8)
+                r.update(confidence=max(q,1-q),explanation='Grad-CAM 仅解释模型关注区域，非缺陷分割')
+            color=cv2.applyColorMap(np.uint8(cv2.resize(heat,a.shape[1::-1])*255),cv2.COLORMAP_TURBO)
+            v=cv2.addWeighted(a,.55,color,.45,0)
+            r.update(status='NG' if q>=t else 'OK',threshold=t,heatmap=write_image(uid+'-heat.png',color))
+        else:
+            version='geometry_v1'
+            check(source.strip(),'请填写真值依据')
+            box=roi.split(',')
+            check(len(box)==4,'请填写去畸变图上的 x,y,宽,高')
+            m,v=measure(a,calibration(cid),item,box,dark,reference,low,high)
+            r.update(status=m['status'],measurements=[m],calibration_id=cid,reference_source=source)
+    r['visualization']=write_image(uid+'.png',v)
+    resp=Response(sample_id=sample_id,dataset_id=d,model_version=version,inspection_result=r,elapsed_ms=round((time.perf_counter()-start)*1000,1))
+    dump(out/(uid+'.json'),resp.model_dump())
+    return resp
