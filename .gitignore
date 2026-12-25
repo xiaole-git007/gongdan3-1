@@ -1,0 +1,17 @@
+datasets/
+models/
+outputs/
+*.pt
+*.pth
+*.npz
+*.jpg
+*.png
+*.npy
+*.log
+*.pyc
+__pycache__/
+.venv/
+.env*
+.ruff_cache/
+Ultralytics/
+local.cmd
