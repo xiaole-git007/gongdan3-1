@@ -68,7 +68,7 @@ def preview(file:UploadFile=File(...),cid:str=Form(...)):
     return dict(url=write_image(uuid.uuid4().hex+'.png',corrected))
 
 @app.post('/api/inspect',response_model=Response)
-def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:str=Form(''),file:UploadFile=File(None),optimized:bool=Form(True),
+def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:str=Form(''),file:UploadFile=File(None),optimized:bool=Form(True),strict:bool=Form(False),
             cid:str=Form(''),item:Literal['length','diameter','hole','spacing']=Form('length'),roi:str=Form(''),dark:bool=Form(True),
             reference:float=Form(0),low:float=Form(0),high:float=Form(0),source:str=Form('')):
     start=time.perf_counter()
@@ -87,8 +87,12 @@ def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:
     version='vision_v0.5' if opt else 'wo02'
     with lock:
         if d=='D01':
+            if strict:
+                check(Path("models/pcb_strict.pt").is_file(),"分组训练尚未完成")
+                version="pcb_grouped_v1"
+                opt=True
             defects=[]
-            for x,y,X,Y,k,q in pcb.predict([a],opt)[0]:
+            for x,y,X,Y,k,q in pcb.predict([a],opt,strict)[0]:
                 if q<.25:continue
                 name=pcb.names[k-1]
                 defects.append(dict(class_name=name,bbox=[x,y,X,Y],confidence=q))
@@ -124,3 +128,20 @@ def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:
     dump(out/(uid+'.json'),resp.model_dump())
     return resp
 
+
+
+@app.get('/api/training')
+def training():
+    import csv
+    path=Path('outputs/pcb_strict/results.csv')
+    if not path.exists():path=Path('docs/epochs.csv')
+    epochs=[]
+    if path.exists():
+        with path.open(encoding='utf8') as f:
+            for row in csv.DictReader(f):
+                try:
+                    epochs.append({k.strip():float(v) for k,v in row.items()})
+                except (TypeError,ValueError):
+                    continue
+    p=Path('docs/strict.json')
+    return dict(epochs=epochs,ready=Path('models/pcb_strict.pt').is_file(),report=json.loads(p.read_text('utf8')) if p.exists() else None)

@@ -122,6 +122,8 @@ function task(i, id) {
   let m = i === 3;
   cal.hidden = !m;
   version.hidden = strip.hidden = m;
+  el("strict").hidden = i !== 0;
+  if (i !== 0 && version.value === "strict") version.value = "true";
   file.value = "";
   page = Math.floor(Math.max(0, list.indexOf(id)) / 10);
   select(id || list[0]);
@@ -211,7 +213,8 @@ function form() {
   if (file.files.length) f.set("file", file.files[0]);
   if (current) f.set("sample_id", current);
   f.set("dataset_id", d);
-  f.set("optimized", version.value);
+  f.set("optimized", version.value !== "false");
+  f.set("strict", version.value === "strict");
   f.set("cid", cid);
   return f;
 }
@@ -484,3 +487,135 @@ api("samples")
     task(0);
   })
   .catch(error);
+
+const training = document.createElement("button");
+training.innerHTML =
+  icon(4).replace(
+    "M3 3V21H22M8 16V11M13 16V5M18 16V8",
+    "M3 3V21H22M6 16L11 10L15 13L22 5",
+  ) + "训练结果";
+records.before(training);
+async function trainState() {
+  const data = await api("training");
+  el("strict").disabled = !data.ready;
+  return data;
+}
+function curve(rows, key, title, color) {
+  if (!rows.length) return "";
+  const values = rows.map((r) => r[key]),
+    max = Math.max(1, ...values);
+  const points = values.map((v, i) => [
+    45 + (i * 440) / Math.max(1, values.length - 1),
+    165 - (140 * v) / max,
+  ]);
+  return (
+    '<div class="card"><h3>' +
+    title +
+    "　<small>最后一轮 " +
+    values.at(-1).toFixed(4) +
+    '</small></h3><svg viewBox="0 0 510 200" style="width:100%">' +
+    [0, 0.25, 0.5, 0.75, 1]
+      .map(
+        (f) =>
+          '<path stroke="#e7ecf5" d="M45 ' +
+          (165 - 140 * f) +
+          'h440"/><text x="1" y="' +
+          (169 - 140 * f) +
+          '" fill="#76849d" font-size="12">' +
+          (max * f).toFixed(2) +
+          "</text>",
+      )
+      .join("") +
+    '<polyline stroke="' +
+    color +
+    '" stroke-width="2.5" fill="none" points="' +
+    points.map((p) => p.join(",")).join(" ") +
+    '"/>' +
+    points
+      .map(
+        ([x, y], i) =>
+          '<circle cx="' +
+          x +
+          '" cy="' +
+          y +
+          '" r="3.5" fill="' +
+          color +
+          '"><title>第 ' +
+          (i + 1) +
+          " 轮 · " +
+          values[i] +
+          '</title></circle><text x="' +
+          x +
+          '" text-anchor="middle" y="187" fill="#7586a1" font-size="11">' +
+          (i + 1) +
+          "</text>",
+      )
+      .join("") +
+    "</svg></div>"
+  );
+}
+training.onclick = async () => {
+  tab(
+    training,
+    "训练结果",
+    "D01　/　YOLO11n　·　独立来源分组　·　验证集曲线",
+    true,
+  );
+  let n = seq;
+  async function refresh() {
+    const { epochs, ready, report } = await trainState();
+    if (n !== seq) return;
+    let best = epochs.reduce((v, r) => Math.max(v, r["metrics/mAP50(B)"]), 0);
+    extra.innerHTML =
+      '<div class="card"><h3>PCB 分组重训　<small>' +
+      (ready ? "已生成模型" : "权重尚未就绪") +
+      '</small></h3><div class="stats"><div><small>已记录轮数</small><b>' +
+      epochs.length +
+      " / 16</b></div><div><small>最高验证 mAP50</small><b>" +
+      pct(best) +
+      "</b></div><div><small>累计训练时间</small><b>" +
+      Math.round(epochs.at(-1)?.time || 0) +
+      " s</b></div></div><p>789 张训练原图 · 211 张验证图 · 稀有类过采样 · 640 px · AdamW</p>" +
+      (report
+        ? "<p>独立黄金集 140 张　mAP50 " +
+          pct(report.metrics.mAP50) +
+          "　召回率 " +
+          pct(report.metrics.recall) +
+          "　小目标召回率 " +
+          pct(report.metrics.small_recall) +
+          "　模板误报率 " +
+          pct(report.metrics.template_FPR) +
+          "</p>"
+        : "") +
+      '</div><div class="curves">' +
+      curve(epochs, "metrics/mAP50(B)", "验证 mAP50", "#215ee8") +
+      curve(epochs, "train/box_loss", "训练框损失", "#009a83") +
+      "</div>" +
+      '<div class="card"><h3>逐轮记录</h3><table><tr><th>轮次</th><th>框损失</th><th>分类损失</th><th>精确率</th><th>召回率</th><th>mAP50</th><th>mAP50–95</th></tr>' +
+      epochs
+        .slice()
+        .reverse()
+        .map(
+          (r) =>
+            "<tr><td>" +
+            r.epoch +
+            "</td><td>" +
+            r["train/box_loss"] +
+            "</td><td>" +
+            r["train/cls_loss"] +
+            "</td>" +
+            ["precision", "recall", "mAP50", "mAP50-95"]
+              .map((k) => "<td>" + pct(r["metrics/" + k + "(B)"]) + "</td>")
+              .join("") +
+            "</tr>",
+        )
+        .join("") +
+      "</table></div>";
+    if (!report)
+      setTimeout(() => {
+        if (n === seq) refresh();
+      }, 10000);
+  }
+  refresh().catch(error);
+};
+trainState().catch(error);

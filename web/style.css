@@ -439,3 +439,16 @@ summary {
     padding: 0 7px;
   }
 }
+.curves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 850px) {
+  .curves {
+    display: block;
+  }
+  .stats {
+    flex-wrap: wrap;
+  }
+}
