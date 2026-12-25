@@ -1,0 +1,12 @@
+V01 API 7
+V02 small recall 0.9878542510121457
+V03 templates NG FPR 0.6
+V04 good screw OK
+V05 anomaly 0.3595883250236511 OK 0.9731397603962909
+V06 OK
+V07 NG
+V08 synthetic RMS 0.1721274556241396
+V09 synthetic length 30.086763381958008
+V10 synthetic over 1.0867633819580078
+V11 synthetic dark blocked
+V12 corrupt blocked; service alive
