@@ -1,0 +1,408 @@
+{
+ "metrics": {
+  "mAP50": 0.9648442156321213,
+  "precision": 0.8654073199527745,
+  "recall": 0.9644736842105263,
+  "F1": 0.9122588674548848,
+  "TP": 733,
+  "FP": 114,
+  "FN": 27,
+  "AP1": 0.9795561497699231,
+  "AP2": 0.8834297544919666,
+  "AP3": 0.9905908600402241,
+  "AP4": 0.9916064300211783,
+  "AP5": 0.9843230853368874,
+  "AP6": 0.9595590141325484,
+  "small_N": 247,
+  "small_recall": 0.9959514170040485,
+  "template_FPR": 0.3
+ },
+ "bad": [
+  {
+   "id": "D01_00163",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00210",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00251",
+   "reason": "误检 3 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00443",
+   "reason": "误检 3 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00462",
+   "reason": "误检 3 / 漏检 2",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00211",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00129",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00223",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00041",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00021",
+   "reason": "误检 13 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00434",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00139",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00088",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00096",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00131",
+   "reason": "误检 1 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00453",
+   "reason": "误检 9 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00468",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00213",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00127",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00442",
+   "reason": "误检 1 / 漏检 2",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00425",
+   "reason": "误检 5 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00426",
+   "reason": "误检 3 / 漏检 2",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00026",
+   "reason": "误检 19 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00262",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00095",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00100",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00237",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00085",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00171",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00038",
+   "reason": "误检 2 / 漏检 3",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00069",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00106",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00489",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00428",
+   "reason": "误检 6 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00031",
+   "reason": "误检 6 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00244",
+   "reason": "误检 0 / 漏检 2",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00488",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00253",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00449",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00179",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00269",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00145",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00432",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00448",
+   "reason": "误检 2 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00203",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00418",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00055",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00075",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00257",
+   "reason": "误检 0 / 漏检 1",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00212_ref",
+   "reason": "误检 2 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00067_ref",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00042_ref",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00266_ref",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00254_ref",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  },
+  {
+   "id": "D01_00226_ref",
+   "reason": "误检 1 / 漏检 0",
+   "score": null,
+   "iou": null,
+   "type": null
+  }
+ ],
+ "n": 140
+}
