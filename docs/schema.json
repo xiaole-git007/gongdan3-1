@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "Defect": {
+      "properties": {
+        "class_name": {
+          "title": "Class Name",
+          "type": "string"
+        },
+        "confidence": {
+          "title": "Confidence",
+          "type": "number"
+        },
+        "bbox": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox",
+          "type": "array"
+        }
+      },
+      "required": [
+        "class_name",
+        "confidence",
+        "bbox"
+      ],
+      "title": "Defect",
+      "type": "object"
+    },
+    "Measurement": {
+      "properties": {
+        "item": {
+          "title": "Item",
+          "type": "string"
+        },
+        "measured_mm": {
+          "title": "Measured Mm",
+          "type": "number"
+        },
+        "reference_mm": {
+          "title": "Reference Mm",
+          "type": "number"
+        },
+        "tolerance_min_mm": {
+          "title": "Tolerance Min Mm",
+          "type": "number"
+        },
+        "tolerance_max_mm": {
+          "title": "Tolerance Max Mm",
+          "type": "number"
+        },
+        "absolute_error_mm": {
+          "title": "Absolute Error Mm",
+          "type": "number"
+        },
+        "relative_error_pct": {
+          "title": "Relative Error Pct",
+          "type": "number"
+        },
+        "over_limit_mm": {
+          "title": "Over Limit Mm",
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "OK",
+            "NG"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "measured_mm",
+        "reference_mm",
+        "tolerance_min_mm",
+        "tolerance_max_mm",
+        "absolute_error_mm",
+        "relative_error_pct",
+        "over_limit_mm",
+        "status"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Result": {
+      "properties": {
+        "status": {
+          "enum": [
+            "OK",
+            "NG"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "defects": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Defect"
+          },
+          "title": "Defects",
+          "type": "array"
+        },
+        "anomaly_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anomaly Score"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Threshold"
+        },
+        "measurements": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          },
+          "title": "Measurements",
+          "type": "array"
+        },
+        "visualization": {
+          "title": "Visualization",
+          "type": "string"
+        },
+        "heatmap": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heatmap"
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Explanation"
+        },
+        "calibration_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Id"
+        },
+        "reference_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Source"
+        }
+      },
+      "required": [
+        "status",
+        "visualization"
+      ],
+      "title": "Result",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "sample_id": {
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "dataset_id": {
+      "enum": [
+        "D01",
+        "D02",
+        "D03",
+        "MEASURE"
+      ],
+      "title": "Dataset Id",
+      "type": "string"
+    },
+    "task_type": {
+      "default": "visual_inspection",
+      "title": "Task Type",
+      "type": "string"
+    },
+    "model_version": {
+      "title": "Model Version",
+      "type": "string"
+    },
+    "inspection_result": {
+      "$ref": "#/$defs/Result"
+    },
+    "elapsed_ms": {
+      "title": "Elapsed Ms",
+      "type": "number"
+    }
+  },
+  "required": [
+    "sample_id",
+    "dataset_id",
+    "model_version",
+    "inspection_result",
+    "elapsed_ms"
+  ],
+  "title": "Response",
+  "type": "object"
+}
