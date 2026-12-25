@@ -163,6 +163,15 @@ function gallery() {
 }
 function select(id) {
   seq++;
+  if (!id?.startsWith("object_")) {
+    el("standard").value = "";
+    el("demoInfo").textContent = "";
+    setup.hidden = false;
+    geometry.style.gridColumn = "";
+    geometry.elements.reference.readOnly = false;
+    geometry.elements.source.readOnly = false;
+    if (current?.startsWith("object_")) geometry.reset();
+  }
   current = id;
   raw = id
     ? "/api/image/" + id
@@ -619,3 +628,52 @@ training.onclick = async () => {
   refresh().catch(error);
 };
 trainState().catch(error);
+
+api("standards")
+  .then(({ camera, rows }) => {
+    const choose = el("standard");
+    const labels = {
+      id_card: "卡片",
+      phone: "手机",
+      book: "书本",
+      notebook: "笔记本",
+    };
+    rows.forEach((r, i) =>
+      choose.add(
+        new Option(
+          labels[r.object_name] +
+            " " +
+            (i % 2 ? "B" : "A") +
+            " · " +
+            r.actual_width_mm +
+            " mm",
+          r.filename,
+        ),
+      ),
+    );
+    choose.onchange = () => {
+      file.value = "";
+      const row = rows.find((x) => x.filename === choose.value);
+      select(row?.filename);
+      if (!row) return;
+      setup.hidden = true;
+      geometry.style.gridColumn = "1/-1";
+      const f = geometry.elements,
+        ref = Number(row.actual_width_mm);
+      f.roi.value = row.roi.join(",");
+      f.reference.value = ref;
+      f.reference.readOnly = true;
+      f.source.value = "公开参考尺寸 · 未认证";
+      f.source.readOnly = true;
+      f.low.value = (ref - 0.1).toFixed(2);
+      f.high.value = (ref + 0.1).toFixed(2);
+      f.item.value = "length";
+      f.dark.value = "true";
+      el("demoInfo").textContent =
+        "9 × 6 内角点，格边 25 mm，6 张标定图，重投影 RMS " +
+        camera.rms_px.toFixed(3) +
+        " px。示例标定仅适用于该组照片。";
+      inspect();
+    };
+  })
+  .catch(error);

@@ -59,8 +59,37 @@ def catalog():
     return list(samples)
 
 
+from scripts.public_measure import read as read_photo
+
+public_rows = json.loads(Path("docs/public_results.json").read_text("utf8"))
+public = {row["filename"]: row for row in public_rows}
+public_root = Path("datasets/measurement/test_images")
+
+
+def public_image(sid):
+    check(sid in public and (public_root / sid).is_file(), "请先下载公开实拍数据")
+    return read_photo(public_root / sid)
+
+
+def public_camera():
+    return json.loads(Path("docs/public_camera.json").read_text("utf8"))
+
+
+@app.get("/api/standards")
+def standards():
+    return dict(
+        rows=public_rows if public_root.exists() else [], camera=public_camera()
+    )
+
+
 @app.get("/api/image/{sid}")
 def original(sid: str):
+    if sid in public:
+        from fastapi.responses import Response as Binary
+
+        return Binary(
+            cv2.imencode(".png", public_image(sid))[1].tobytes(), media_type="image/png"
+        )
     if sid not in samples:
         raise HTTPException(404, "样本不存在")
     return FileResponse(samples[sid]["input_path"])
@@ -105,8 +134,13 @@ def setup(
 
 
 @app.post("/api/preview")
-def preview(file: UploadFile = File(...), cid: str = Form(...)):
-    corrected, _ = plane(decode(file), calibration(cid))
+def preview(
+    file: UploadFile = File(None), cid: str = Form(""), sample_id: str = Form("")
+):
+    if file:
+        corrected, _ = plane(decode(file), calibration(cid))
+    else:
+        corrected, _ = plane(public_image(sample_id), public_camera())
     return dict(url=write_image(uuid.uuid4().hex + ".png", corrected))
 
 
@@ -132,6 +166,12 @@ def inspect(
     if file:
         a = decode(file)
         sample_id = sample_id or file.filename or uid
+    elif d == "MEASURE" and sample_id in public:
+        a = public_image(sample_id)
+        cid = "public_9e3adc7"
+        reference = float(public[sample_id]["actual_width_mm"])
+        source = "公开实拍参考值，未提供计量证书"
+        check(item == "length", "公开样例仅提供长边演示")
     else:
         check(
             sample_id in samples and samples[sample_id]["dataset_id"] == d,
@@ -206,7 +246,18 @@ def inspect(
             check(source.strip(), "请填写真值依据")
             box = roi.split(",")
             check(len(box) == 4, "请填写去畸变图上的 x,y,宽,高")
-            m, v = measure(a, calibration(cid), item, box, dark, reference, low, high)
+            m, v = measure(
+                a,
+                public_camera()
+                if not file and sample_id in public
+                else calibration(cid),
+                item,
+                box,
+                dark,
+                reference,
+                low,
+                high,
+            )
             r.update(
                 status=m["status"],
                 measurements=[m],
@@ -246,4 +297,3 @@ def training():
         ready=Path("models/pcb_strict.pt").is_file(),
         report=json.loads(p.read_text("utf8")) if p.exists() else None,
     )
-

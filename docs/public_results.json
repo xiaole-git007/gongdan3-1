@@ -1,0 +1,154 @@
+[
+ {
+  "filename": "object_01_a.jpg",
+  "object_name": "id_card",
+  "actual_width_mm": "85.60",
+  "actual_height_mm": "53.98",
+  "roi": [
+   740,
+   535,
+   275,
+   375
+  ],
+  "item": "length",
+  "measured_mm": 83.67724609375,
+  "reference_mm": 85.6,
+  "tolerance_min_mm": 85.5,
+  "tolerance_max_mm": 85.69999999999999,
+  "absolute_error_mm": 1.9227539062499943,
+  "relative_error_pct": 2.246207834404199,
+  "over_limit_mm": 1.82275390625,
+  "status": "NG"
+ },
+ {
+  "filename": "object_01_b.jpg",
+  "object_name": "id_card",
+  "actual_width_mm": "85.60",
+  "actual_height_mm": "53.98",
+  "roi": [
+   515,
+   145,
+   300,
+   365
+  ],
+  "item": "length",
+  "measured_mm": 83.23982238769531,
+  "reference_mm": 85.6,
+  "tolerance_min_mm": 85.5,
+  "tolerance_max_mm": 85.69999999999999,
+  "absolute_error_mm": 2.360177612304682,
+  "relative_error_pct": 2.757216836804535,
+  "over_limit_mm": 2.2601776123046875,
+  "status": "NG"
+ },
+ {
+  "filename": "object_02_a.jpg",
+  "object_name": "phone",
+  "actual_width_mm": "161.00",
+  "actual_height_mm": "75.00",
+  "roi": [
+   30,
+   725,
+   500,
+   325
+  ],
+  "item": "length",
+  "measured_mm": 161.0354461669922,
+  "reference_mm": 161.0,
+  "tolerance_min_mm": 160.9,
+  "tolerance_max_mm": 161.1,
+  "absolute_error_mm": 0.0354461669921875,
+  "relative_error_pct": 0.022016252790178572,
+  "over_limit_mm": 0.0,
+  "status": "OK"
+ },
+ {
+  "filename": "object_02_b.jpg",
+  "object_name": "phone",
+  "actual_width_mm": "161.00",
+  "actual_height_mm": "75.00",
+  "roi": [
+   270,
+   90,
+   665,
+   370
+  ],
+  "item": "length",
+  "measured_mm": 159.2956085205078,
+  "reference_mm": 161.0,
+  "tolerance_min_mm": 160.9,
+  "tolerance_max_mm": 161.1,
+  "absolute_error_mm": 1.7043914794921875,
+  "relative_error_pct": 1.0586282481317935,
+  "over_limit_mm": 1.6043914794921932,
+  "status": "NG"
+ },
+ {
+  "filename": "object_03_a.jpg",
+  "object_name": "book",
+  "actual_width_mm": "194.00",
+  "actual_height_mm": "124.50",
+  "roi": [
+   30,
+   660,
+   555,
+   435
+  ],
+  "error": "请框选一个完整目标，中心距需两个圆"
+ },
+ {
+  "filename": "object_03_b.jpg",
+  "object_name": "book",
+  "actual_width_mm": "194.00",
+  "actual_height_mm": "124.50",
+  "roi": [
+   280,
+   85,
+   710,
+   490
+  ],
+  "error": "目标触边，请扩大测量框或检查前景颜色"
+ },
+ {
+  "filename": "object_04_a.jpg",
+  "object_name": "notebook",
+  "actual_width_mm": "208.00",
+  "actual_height_mm": "148.00",
+  "roi": [
+   30,
+   595,
+   580,
+   470
+  ],
+  "item": "length",
+  "measured_mm": 208.1561737060547,
+  "reference_mm": 208.0,
+  "tolerance_min_mm": 207.9,
+  "tolerance_max_mm": 208.1,
+  "absolute_error_mm": 0.1561737060546875,
+  "relative_error_pct": 0.07508351252629207,
+  "over_limit_mm": 0.056173706054693184,
+  "status": "NG"
+ },
+ {
+  "filename": "object_04_b.jpg",
+  "object_name": "notebook",
+  "actual_width_mm": "208.00",
+  "actual_height_mm": "148.00",
+  "roi": [
+   275,
+   90,
+   725,
+   545
+  ],
+  "item": "length",
+  "measured_mm": 207.90065002441406,
+  "reference_mm": 208.0,
+  "tolerance_min_mm": 207.9,
+  "tolerance_max_mm": 208.1,
+  "absolute_error_mm": 0.0993499755859375,
+  "relative_error_pct": 0.04776441133939303,
+  "over_limit_mm": 0.0,
+  "status": "OK"
+ }
+]
