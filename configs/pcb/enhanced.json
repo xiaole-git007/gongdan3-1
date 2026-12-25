@@ -1,0 +1,1 @@
+{"imgsz": 768, "batch": 6, "epochs": 24, "scale": 0.4, "fliplr": 0.5, "flipud": 0.3, "mosaic": 0.6, "degrees": 5}
