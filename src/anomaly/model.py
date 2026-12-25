@@ -6,6 +6,7 @@ def patches(images,opt):
     x=torch.cat([pool(a),F.interpolate(pool(b),scale_factor=2,mode='bilinear',align_corners=False)],1)
     return F.normalize(x,dim=1).permute(0,2,3,1).flatten(0,2)
 
+@torch.no_grad()
 def heatmaps(images,bank,opt):
     side=40 if opt else 28
     f=patches(images,opt)
@@ -35,3 +36,4 @@ def train():
     print(bank.shape,len(heat))
     np.savez('models/patch.npz',bank=bank.cpu().numpy(),threshold=np.quantile(heat.max((1,2)),.95),pixel=np.quantile(heat,.995))
 if __name__=='__main__': train()
+
