@@ -1,0 +1,2963 @@
+{
+ "D01": [
+  {
+   "metrics": {
+    "mAP50": 0.939257458105562,
+    "precision": 0.7266260162601627,
+    "recall": 0.9407894736842105,
+    "F1": 0.819954128440367,
+    "TP": 715,
+    "FP": 269,
+    "FN": 45,
+    "AP1": 0.9445179309669726,
+    "AP2": 0.7622465588277627,
+    "AP3": 0.9746262462960472,
+    "AP4": 0.9790855548787124,
+    "AP5": 0.9802759158083492,
+    "AP6": 0.9947925418555289,
+    "small_N": 247,
+    "small_recall": 0.9838056680161943,
+    "template_FPR": 0.75
+   },
+   "bad": [
+    {
+     "id": "D01_00164",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00045",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00053",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00072",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00209",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00074",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00092",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00215",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00059",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00163",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00210",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00251",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00443",
+     "reason": "误检 4 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00462",
+     "reason": "误检 8 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00228",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00245",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00211",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00129",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00223",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00041",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00278",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00021",
+     "reason": "误检 9 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00434",
+     "reason": "误检 9 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00068",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00227",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00217",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00154",
+     "reason": "误检 2 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00177",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00139",
+     "reason": "误检 4 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00141",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00175",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00088",
+     "reason": "误检 4 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00096",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00439",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00199",
+     "reason": "误检 4 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00131",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00180",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00037",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00160",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00093",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00188",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00453",
+     "reason": "误检 6 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00094",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00468",
+     "reason": "误检 0 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00127",
+     "reason": "误检 3 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00442",
+     "reason": "误检 3 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00425",
+     "reason": "误检 9 / 漏检 4",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00089",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00426",
+     "reason": "误检 3 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00026",
+     "reason": "误检 13 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00262",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00207",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00100",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00230",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00237",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00085",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00171",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00153",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00038",
+     "reason": "误检 4 / 漏检 3",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00069",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00106",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00489",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00428",
+     "reason": "误检 7 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00031",
+     "reason": "误检 6 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00244",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00267",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00485",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00261",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00198",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00488",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00263",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00076",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00253",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00471",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00143",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00449",
+     "reason": "误检 10 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00066",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00179",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00133",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00269",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00208",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00145",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00432",
+     "reason": "误检 5 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00465",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00448",
+     "reason": "误检 15 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00130",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00149",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00203",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00201",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00055",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00075",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00460",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00257",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00178_ref",
+     "reason": "误检 5 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00212_ref",
+     "reason": "误检 5 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00472_ref",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00420_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00067_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00476_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00097_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00196_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00457_ref",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00242_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00042_ref",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00266_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00254_ref",
+     "reason": "误检 6 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00226_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00113_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    }
+   ],
+   "n": 140
+  },
+  {
+   "metrics": {
+    "mAP50": 0.9620225162445549,
+    "precision": 0.8073089700996677,
+    "recall": 0.9592105263157895,
+    "F1": 0.8767288033674083,
+    "TP": 729,
+    "FP": 174,
+    "FN": 31,
+    "AP1": 0.9757674832881283,
+    "AP2": 0.8339420695499307,
+    "AP3": 0.9889736991703028,
+    "AP4": 0.9917597812882141,
+    "AP5": 0.985437855416545,
+    "AP6": 0.9962542087542088,
+    "small_N": 247,
+    "small_recall": 0.9878542510121457,
+    "template_FPR": 0.6
+   },
+   "bad": [
+    {
+     "id": "D01_00045",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00053",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00209",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00215",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00479",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00163",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00251",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00443",
+     "reason": "误检 2 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00462",
+     "reason": "误检 8 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00249",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00228",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00245",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00129",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00223",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00278",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00021",
+     "reason": "误检 8 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00434",
+     "reason": "误检 5 / 漏检 3",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00068",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00227",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00217",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00139",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00141",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00088",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00096",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00199",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00131",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00160",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00093",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00188",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00453",
+     "reason": "误检 8 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00094",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00468",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00127",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00442",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00425",
+     "reason": "误检 7 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00089",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00426",
+     "reason": "误检 3 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00026",
+     "reason": "误检 11 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00262",
+     "reason": "误检 3 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00207",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00100",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00230",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00237",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00085",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00153",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00038",
+     "reason": "误检 3 / 漏检 3",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00069",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00106",
+     "reason": "误检 1 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00489",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00428",
+     "reason": "误检 2 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00031",
+     "reason": "误检 5 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00244",
+     "reason": "误检 1 / 漏检 2",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00267",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00261",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00488",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00263",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00076",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00253",
+     "reason": "误检 0 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00471",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00143",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00449",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00179",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00133",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00269",
+     "reason": "误检 4 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00208",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00145",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00432",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00465",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00448",
+     "reason": "误检 3 / 漏检 1",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00203",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00201",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00418",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00075",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00460",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00257",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00178_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00212_ref",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00472_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00067_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00097_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00196_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00457_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00042_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00266_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00254_ref",
+     "reason": "误检 3 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00226_ref",
+     "reason": "误检 2 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    },
+    {
+     "id": "D01_00113_ref",
+     "reason": "误检 1 / 漏检 0",
+     "score": null,
+     "iou": null,
+     "type": null
+    }
+   ],
+   "n": 140
+  }
+ ],
+ "D02": [
+  {
+   "metrics": {
+    "accuracy": 0.5031446540880503,
+    "precision": 0.8979591836734694,
+    "recall": 0.3728813559322034,
+    "F1": 0.5269461077844312,
+    "AUROC": 0.7079371641174039,
+    "AUPRC": 0.8839291503114384,
+    "AUPRO": 0.770380669186631,
+    "pixel_AUROC": 0.9287617772378632,
+    "matrix": [
+     [
+      36,
+      5
+     ],
+     [
+      74,
+      44
+     ]
+    ]
+   },
+   "bad": [
+    {
+     "id": "D02_00061",
+     "reason": "漏检",
+     "score": 0.40690821409225464,
+     "iou": 0.16,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00089",
+     "reason": "漏检",
+     "score": 0.4150939881801605,
+     "iou": 0.21794871794871795,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00104",
+     "reason": "定位偏差",
+     "score": 0.5080137848854065,
+     "iou": 0.09611451942740286,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00042",
+     "reason": "漏检",
+     "score": 0.40646040439605713,
+     "iou": 0.17355371900826447,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00143",
+     "reason": "漏检",
+     "score": 0.38599252700805664,
+     "iou": 0.08064516129032258,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00085",
+     "reason": "定位偏差",
+     "score": 0.460392564535141,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00133",
+     "reason": "漏检",
+     "score": 0.4472554624080658,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00136",
+     "reason": "漏检",
+     "score": 0.4424090087413788,
+     "iou": 0.028,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00066",
+     "reason": "漏检",
+     "score": 0.44537320733070374,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00140",
+     "reason": "漏检",
+     "score": 0.37858718633651733,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00151",
+     "reason": "定位偏差",
+     "score": 0.4642321765422821,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00018",
+     "reason": "误报",
+     "score": 0.4696342349052429,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00120",
+     "reason": "漏检",
+     "score": 0.3728642165660858,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00052",
+     "reason": "定位偏差",
+     "score": 0.4980156421661377,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00122",
+     "reason": "漏检",
+     "score": 0.4582408368587494,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00072",
+     "reason": "漏检",
+     "score": 0.4574180543422699,
+     "iou": 0.006122448979591836,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00131",
+     "reason": "漏检",
+     "score": 0.44514548778533936,
+     "iou": 0.13807531380753138,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00094",
+     "reason": "漏检",
+     "score": 0.4376910924911499,
+     "iou": 0.08,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00076",
+     "reason": "定位偏差",
+     "score": 0.46941033005714417,
+     "iou": 0.056140350877192984,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00123",
+     "reason": "定位偏差",
+     "score": 0.4637264907360077,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00067",
+     "reason": "漏检",
+     "score": 0.3841298520565033,
+     "iou": 0.06382978723404255,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00155",
+     "reason": "漏检",
+     "score": 0.42400211095809937,
+     "iou": 0.11285266457680251,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00111",
+     "reason": "漏检",
+     "score": 0.4388050138950348,
+     "iou": 0.054313099041533544,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00101",
+     "reason": "漏检",
+     "score": 0.3946186602115631,
+     "iou": 0.1368421052631579,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00054",
+     "reason": "定位偏差",
+     "score": 0.4841914474964142,
+     "iou": 0.03464203233256351,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00075",
+     "reason": "定位偏差",
+     "score": 0.4757097065448761,
+     "iou": 0.04922644163150492,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00053",
+     "reason": "漏检",
+     "score": 0.4395095407962799,
+     "iou": 0.05045871559633028,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00043",
+     "reason": "漏检",
+     "score": 0.45576295256614685,
+     "iou": 0.018950437317784258,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00063",
+     "reason": "定位偏差",
+     "score": 0.46023306250572205,
+     "iou": 0.009779951100244499,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00097",
+     "reason": "定位偏差",
+     "score": 0.6330775618553162,
+     "iou": 0.06525735294117647,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00049",
+     "reason": "漏检",
+     "score": 0.43035489320755005,
+     "iou": 0.3096774193548387,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00065",
+     "reason": "漏检",
+     "score": 0.41787245869636536,
+     "iou": 0.03184713375796178,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00092",
+     "reason": "定位偏差",
+     "score": 0.5254696607589722,
+     "iou": 0.08016032064128256,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00138",
+     "reason": "漏检",
+     "score": 0.41511252522468567,
+     "iou": 0.07722007722007722,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00064",
+     "reason": "漏检",
+     "score": 0.4536466598510742,
+     "iou": 0.0670995670995671,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00016",
+     "reason": "误报",
+     "score": 0.4652312994003296,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00083",
+     "reason": "漏检",
+     "score": 0.37304165959358215,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00069",
+     "reason": "漏检",
+     "score": 0.3841768503189087,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00130",
+     "reason": "定位偏差",
+     "score": 0.46469366550445557,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00078",
+     "reason": "漏检",
+     "score": 0.42364272475242615,
+     "iou": 0.10160427807486631,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00105",
+     "reason": "定位偏差",
+     "score": 0.4952116012573242,
+     "iou": 0.0930576070901034,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00119",
+     "reason": "漏检",
+     "score": 0.4497336149215698,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00144",
+     "reason": "定位偏差",
+     "score": 0.5082008838653564,
+     "iou": 0.07643758765778401,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00141",
+     "reason": "漏检",
+     "score": 0.3924471139907837,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00060",
+     "reason": "漏检",
+     "score": 0.4357389509677887,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00091",
+     "reason": "漏检",
+     "score": 0.3788549602031708,
+     "iou": 0.0,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00102",
+     "reason": "定位偏差",
+     "score": 0.514449954032898,
+     "iou": 0.054982817869415807,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00051",
+     "reason": "定位偏差",
+     "score": 0.46491071581840515,
+     "iou": 0.06334841628959276,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00135",
+     "reason": "漏检",
+     "score": 0.3478168249130249,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00148",
+     "reason": "漏检",
+     "score": 0.45445844531059265,
+     "iou": 0.12392426850258176,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00041",
+     "reason": "漏检",
+     "score": 0.41816258430480957,
+     "iou": 0.30526315789473685,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00159",
+     "reason": "漏检",
+     "score": 0.41335299611091614,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00132",
+     "reason": "定位偏差",
+     "score": 0.47363150119781494,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00100",
+     "reason": "漏检",
+     "score": 0.45437225699424744,
+     "iou": 0.0,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00117",
+     "reason": "漏检",
+     "score": 0.4545246362686157,
+     "iou": 0.027707808564231738,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00145",
+     "reason": "定位偏差",
+     "score": 0.4791187047958374,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00088",
+     "reason": "漏检",
+     "score": 0.4346882402896881,
+     "iou": 0.096045197740113,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00031",
+     "reason": "误报",
+     "score": 0.47237512469291687,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00115",
+     "reason": "漏检",
+     "score": 0.4010111093521118,
+     "iou": 0.10077519379844961,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00121",
+     "reason": "漏检",
+     "score": 0.4046371877193451,
+     "iou": 0.08666666666666667,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00082",
+     "reason": "定位偏差",
+     "score": 0.47478458285331726,
+     "iou": 0.04287245444801715,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00128",
+     "reason": "漏检",
+     "score": 0.4055691063404083,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00124",
+     "reason": "漏检",
+     "score": 0.4532175660133362,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00047",
+     "reason": "漏检",
+     "score": 0.4417320191860199,
+     "iou": 0.2318840579710145,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00081",
+     "reason": "漏检",
+     "score": 0.45251157879829407,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00116",
+     "reason": "漏检",
+     "score": 0.4476214051246643,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00154",
+     "reason": "漏检",
+     "score": 0.44791388511657715,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00113",
+     "reason": "定位偏差",
+     "score": 0.5262165069580078,
+     "iou": 0.08892921960072596,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00125",
+     "reason": "定位偏差",
+     "score": 0.46781641244888306,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00099",
+     "reason": "漏检",
+     "score": 0.4564293622970581,
+     "iou": 0.24161073825503357,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00112",
+     "reason": "漏检",
+     "score": 0.40109318494796753,
+     "iou": 0.6,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00110",
+     "reason": "漏检",
+     "score": 0.39814189076423645,
+     "iou": 0.05660377358490566,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00098",
+     "reason": "定位偏差",
+     "score": 0.5846005082130432,
+     "iou": 0.06289308176100629,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00084",
+     "reason": "定位偏差",
+     "score": 0.46401089429855347,
+     "iou": 0.03816793893129771,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00118",
+     "reason": "漏检",
+     "score": 0.4161446690559387,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00149",
+     "reason": "定位偏差",
+     "score": 0.46548953652381897,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00073",
+     "reason": "漏检",
+     "score": 0.35637879371643066,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00046",
+     "reason": "漏检",
+     "score": 0.44292086362838745,
+     "iou": 0.06439854191980558,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00079",
+     "reason": "漏检",
+     "score": 0.4386821985244751,
+     "iou": 0.010526315789473684,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00080",
+     "reason": "定位偏差",
+     "score": 0.46437615156173706,
+     "iou": 0.024407753050969132,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00106",
+     "reason": "漏检",
+     "score": 0.4101599156856537,
+     "iou": 0.48333333333333334,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00010",
+     "reason": "误报",
+     "score": 0.46685299277305603,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00126",
+     "reason": "漏检",
+     "score": 0.4046659767627716,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00068",
+     "reason": "漏检",
+     "score": 0.45270097255706787,
+     "iou": 0.0,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00058",
+     "reason": "漏检",
+     "score": 0.3836076259613037,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00077",
+     "reason": "漏检",
+     "score": 0.42698952555656433,
+     "iou": 0.14285714285714285,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00044",
+     "reason": "漏检",
+     "score": 0.4479730725288391,
+     "iou": 0.1774580335731415,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00134",
+     "reason": "漏检",
+     "score": 0.4050806164741516,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00045",
+     "reason": "漏检",
+     "score": 0.45950111746788025,
+     "iou": 0.06732673267326733,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00147",
+     "reason": "漏检",
+     "score": 0.4097219407558441,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00153",
+     "reason": "漏检",
+     "score": 0.4018634855747223,
+     "iou": 0.128,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00086",
+     "reason": "定位偏差",
+     "score": 0.49323970079421997,
+     "iou": 0.030752916224814422,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00146",
+     "reason": "漏检",
+     "score": 0.39288002252578735,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00039",
+     "reason": "误报",
+     "score": 0.46368300914764404,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00137",
+     "reason": "漏检",
+     "score": 0.41073402762413025,
+     "iou": 0.016853932584269662,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00087",
+     "reason": "漏检",
+     "score": 0.41939350962638855,
+     "iou": 0.07881773399014778,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00150",
+     "reason": "定位偏差",
+     "score": 0.4655046761035919,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00071",
+     "reason": "漏检",
+     "score": 0.4347113370895386,
+     "iou": 0.006802721088435374,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00114",
+     "reason": "漏检",
+     "score": 0.42081552743911743,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00056",
+     "reason": "定位偏差",
+     "score": 0.4710611402988434,
+     "iou": 0.08034744842562432,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00152",
+     "reason": "漏检",
+     "score": 0.41392093896865845,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00050",
+     "reason": "定位偏差",
+     "score": 0.5258529782295227,
+     "iou": 0.06146341463414634,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00158",
+     "reason": "漏检",
+     "score": 0.37943604588508606,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00129",
+     "reason": "漏检",
+     "score": 0.4569767415523529,
+     "iou": 0.012345679012345678,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00059",
+     "reason": "漏检",
+     "score": 0.42726829648017883,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00139",
+     "reason": "漏检",
+     "score": 0.4025079905986786,
+     "iou": 0.24096385542168675,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00057",
+     "reason": "定位偏差",
+     "score": 0.5404999256134033,
+     "iou": 0.035650623885918005,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00062",
+     "reason": "漏检",
+     "score": 0.36672142148017883,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00070",
+     "reason": "漏检",
+     "score": 0.4460098147392273,
+     "iou": 0.00904977375565611,
+     "type": "scratch_head"
+    }
+   ],
+   "n": 159
+  },
+  {
+   "metrics": {
+    "accuracy": 0.5911949685534591,
+    "precision": 0.9491525423728814,
+    "recall": 0.4745762711864407,
+    "F1": 0.632768361581921,
+    "AUROC": 0.8429102935097147,
+    "AUPRC": 0.9249526051228669,
+    "AUPRO": 0.8681939168622838,
+    "pixel_AUROC": 0.9731397603962909,
+    "matrix": [
+     [
+      38,
+      3
+     ],
+     [
+      62,
+      56
+     ]
+    ]
+   },
+   "bad": [
+    {
+     "id": "D02_00061",
+     "reason": "漏检",
+     "score": 0.3595834970474243,
+     "iou": 0.045454545454545456,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00089",
+     "reason": "漏检",
+     "score": 0.42224469780921936,
+     "iou": 0.2634730538922156,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00104",
+     "reason": "定位偏差",
+     "score": 0.5476115942001343,
+     "iou": 0.06647807637906648,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00042",
+     "reason": "漏检",
+     "score": 0.40977656841278076,
+     "iou": 0.1096938775510204,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00085",
+     "reason": "漏检",
+     "score": 0.40822112560272217,
+     "iou": 0.13120567375886524,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00133",
+     "reason": "漏检",
+     "score": 0.41937100887298584,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00136",
+     "reason": "漏检",
+     "score": 0.40972447395324707,
+     "iou": 0.09612141652613827,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00066",
+     "reason": "定位偏差",
+     "score": 0.4671725332736969,
+     "iou": 0.06564245810055866,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00140",
+     "reason": "漏检",
+     "score": 0.40033838152885437,
+     "iou": 0.23118279569892472,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00151",
+     "reason": "漏检",
+     "score": 0.426466166973114,
+     "iou": 0.05052631578947368,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00120",
+     "reason": "漏检",
+     "score": 0.36646363139152527,
+     "iou": 0.026785714285714284,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00052",
+     "reason": "定位偏差",
+     "score": 0.44318902492523193,
+     "iou": 0.036931818181818184,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00122",
+     "reason": "漏检",
+     "score": 0.4360349178314209,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00072",
+     "reason": "定位偏差",
+     "score": 0.4503829777240753,
+     "iou": 0.04154302670623145,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00131",
+     "reason": "漏检",
+     "score": 0.4212481379508972,
+     "iou": 0.06467661691542288,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00094",
+     "reason": "漏检",
+     "score": 0.4101909101009369,
+     "iou": 0.003663003663003663,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00076",
+     "reason": "定位偏差",
+     "score": 0.45408686995506287,
+     "iou": 0.07636363636363637,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00123",
+     "reason": "漏检",
+     "score": 0.41330116987228394,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00067",
+     "reason": "漏检",
+     "score": 0.4154149889945984,
+     "iou": 0.09427609427609428,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00111",
+     "reason": "定位偏差",
+     "score": 0.4683099091053009,
+     "iou": 0.05647840531561462,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00003",
+     "reason": "误报",
+     "score": 0.5597695112228394,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00054",
+     "reason": "漏检",
+     "score": 0.42543143033981323,
+     "iou": 0.11076923076923077,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00075",
+     "reason": "漏检",
+     "score": 0.4167099595069885,
+     "iou": 0.04625850340136054,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00014",
+     "reason": "误报",
+     "score": 0.4405103921890259,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00053",
+     "reason": "漏检",
+     "score": 0.4370514750480652,
+     "iou": 0.036585365853658534,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00043",
+     "reason": "漏检",
+     "score": 0.40980082750320435,
+     "iou": 0.05930470347648262,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00063",
+     "reason": "漏检",
+     "score": 0.3964780867099762,
+     "iou": 0.03625954198473282,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00097",
+     "reason": "定位偏差",
+     "score": 0.561631977558136,
+     "iou": 0.08208092485549133,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00049",
+     "reason": "漏检",
+     "score": 0.4096863865852356,
+     "iou": 0.2978723404255319,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00065",
+     "reason": "漏检",
+     "score": 0.42787253856658936,
+     "iou": 0.06699346405228758,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00092",
+     "reason": "定位偏差",
+     "score": 0.5376713871955872,
+     "iou": 0.08791208791208792,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00064",
+     "reason": "漏检",
+     "score": 0.371309757232666,
+     "iou": 0.0423728813559322,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00083",
+     "reason": "漏检",
+     "score": 0.40553534030914307,
+     "iou": 0.3671875,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00069",
+     "reason": "漏检",
+     "score": 0.38343673944473267,
+     "iou": 0.47619047619047616,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00130",
+     "reason": "漏检",
+     "score": 0.38624659180641174,
+     "iou": 0.04932735426008968,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00078",
+     "reason": "漏检",
+     "score": 0.4197259545326233,
+     "iou": 0.06224066390041494,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00105",
+     "reason": "定位偏差",
+     "score": 0.5717176198959351,
+     "iou": 0.08203125,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00119",
+     "reason": "漏检",
+     "score": 0.43850716948509216,
+     "iou": 0.017341040462427744,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00144",
+     "reason": "定位偏差",
+     "score": 0.5824646949768066,
+     "iou": 0.09767025089605735,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00060",
+     "reason": "漏检",
+     "score": 0.43397194147109985,
+     "iou": 0.04966887417218543,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00091",
+     "reason": "漏检",
+     "score": 0.4171757400035858,
+     "iou": 0.06580829756795423,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00102",
+     "reason": "定位偏差",
+     "score": 0.5221356153488159,
+     "iou": 0.056074766355140186,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00074",
+     "reason": "漏检",
+     "score": 0.424218088388443,
+     "iou": 0.06164383561643835,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00051",
+     "reason": "漏检",
+     "score": 0.43344345688819885,
+     "iou": 0.10408921933085502,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00135",
+     "reason": "漏检",
+     "score": 0.3808077275753021,
+     "iou": 0.2871287128712871,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00004",
+     "reason": "误报",
+     "score": 0.4464627504348755,
+     "iou": 0.0,
+     "type": "good"
+    },
+    {
+     "id": "D02_00095",
+     "reason": "定位偏差",
+     "score": 0.47782930731773376,
+     "iou": 0.07407407407407407,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00041",
+     "reason": "定位偏差",
+     "score": 0.44061702489852905,
+     "iou": 0.09710743801652892,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00159",
+     "reason": "漏检",
+     "score": 0.4392692744731903,
+     "iou": 0.19393939393939394,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00132",
+     "reason": "漏检",
+     "score": 0.4228672981262207,
+     "iou": 0.040880503144654086,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00100",
+     "reason": "漏检",
+     "score": 0.4309854507446289,
+     "iou": 0.06349206349206349,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00117",
+     "reason": "漏检",
+     "score": 0.39784538745880127,
+     "iou": 0.16666666666666666,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00145",
+     "reason": "漏检",
+     "score": 0.416049063205719,
+     "iou": 0.04812319538017324,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00088",
+     "reason": "漏检",
+     "score": 0.3839690387248993,
+     "iou": 0.44155844155844154,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00115",
+     "reason": "漏检",
+     "score": 0.42663297057151794,
+     "iou": 0.059961315280464215,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00121",
+     "reason": "定位偏差",
+     "score": 0.4810962975025177,
+     "iou": 0.07716049382716049,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00082",
+     "reason": "定位偏差",
+     "score": 0.44392749667167664,
+     "iou": 0.02967359050445104,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00128",
+     "reason": "定位偏差",
+     "score": 0.44542041420936584,
+     "iou": 0.06082725060827251,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00124",
+     "reason": "漏检",
+     "score": 0.3954271972179413,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00047",
+     "reason": "漏检",
+     "score": 0.403199702501297,
+     "iou": 0.53125,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00081",
+     "reason": "定位偏差",
+     "score": 0.4650874435901642,
+     "iou": 0.03716608594657375,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00116",
+     "reason": "漏检",
+     "score": 0.43447980284690857,
+     "iou": 0.03938730853391685,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00154",
+     "reason": "漏检",
+     "score": 0.41269564628601074,
+     "iou": 0.04017857142857143,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00113",
+     "reason": "定位偏差",
+     "score": 0.5299186706542969,
+     "iou": 0.0692090395480226,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00125",
+     "reason": "定位偏差",
+     "score": 0.4411679804325104,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00099",
+     "reason": "定位偏差",
+     "score": 0.4906383454799652,
+     "iou": 0.09498680738786279,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00112",
+     "reason": "漏检",
+     "score": 0.4245365262031555,
+     "iou": 0.28125,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00110",
+     "reason": "漏检",
+     "score": 0.43383803963661194,
+     "iou": 0.28169014084507044,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00098",
+     "reason": "定位偏差",
+     "score": 0.5718494057655334,
+     "iou": 0.07220216606498195,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00084",
+     "reason": "定位偏差",
+     "score": 0.44179463386535645,
+     "iou": 0.05442176870748299,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00118",
+     "reason": "漏检",
+     "score": 0.4208497703075409,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00149",
+     "reason": "定位偏差",
+     "score": 0.47655513882637024,
+     "iou": 0.0,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00073",
+     "reason": "漏检",
+     "score": 0.3892997205257416,
+     "iou": 0.32450331125827814,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00046",
+     "reason": "漏检",
+     "score": 0.43324512243270874,
+     "iou": 0.09498207885304659,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00079",
+     "reason": "漏检",
+     "score": 0.4159594476222992,
+     "iou": 0.14937759336099585,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00080",
+     "reason": "定位偏差",
+     "score": 0.4663388133049011,
+     "iou": 0.054271356783919596,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00106",
+     "reason": "定位偏差",
+     "score": 0.4532417058944702,
+     "iou": 0.08047493403693931,
+     "type": "scratch_neck"
+    },
+    {
+     "id": "D02_00126",
+     "reason": "漏检",
+     "score": 0.42301663756370544,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00068",
+     "reason": "定位偏差",
+     "score": 0.4510696232318878,
+     "iou": 0.05868544600938967,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00058",
+     "reason": "漏检",
+     "score": 0.3725840449333191,
+     "iou": 0.0,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00077",
+     "reason": "定位偏差",
+     "score": 0.4536808431148529,
+     "iou": 0.059190031152647975,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00134",
+     "reason": "漏检",
+     "score": 0.3661502003669739,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00048",
+     "reason": "漏检",
+     "score": 0.4316580891609192,
+     "iou": 0.3244444444444444,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00147",
+     "reason": "漏检",
+     "score": 0.41110655665397644,
+     "iou": 0.0502092050209205,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00153",
+     "reason": "漏检",
+     "score": 0.43376556038856506,
+     "iou": 0.2785714285714286,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00086",
+     "reason": "定位偏差",
+     "score": 0.4615539312362671,
+     "iou": 0.04249667994687915,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00137",
+     "reason": "漏检",
+     "score": 0.410753071308136,
+     "iou": 0.2823529411764706,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00087",
+     "reason": "漏检",
+     "score": 0.37395358085632324,
+     "iou": 0.06097560975609756,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00150",
+     "reason": "定位偏差",
+     "score": 0.45632416009902954,
+     "iou": 0.07889908256880734,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00071",
+     "reason": "漏检",
+     "score": 0.4176722764968872,
+     "iou": 0.02023121387283237,
+     "type": "scratch_head"
+    },
+    {
+     "id": "D02_00114",
+     "reason": "漏检",
+     "score": 0.41221046447753906,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00152",
+     "reason": "漏检",
+     "score": 0.4093038737773895,
+     "iou": 0.02857142857142857,
+     "type": "thread_top"
+    },
+    {
+     "id": "D02_00050",
+     "reason": "定位偏差",
+     "score": 0.47413310408592224,
+     "iou": 0.09627329192546584,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00129",
+     "reason": "定位偏差",
+     "score": 0.45436662435531616,
+     "iou": 0.0,
+     "type": "thread_side"
+    },
+    {
+     "id": "D02_00059",
+     "reason": "漏检",
+     "score": 0.4001117944717407,
+     "iou": 0.16847826086956522,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00062",
+     "reason": "漏检",
+     "score": 0.3980811834335327,
+     "iou": 0.059113300492610835,
+     "type": "manipulated_front"
+    },
+    {
+     "id": "D02_00070",
+     "reason": "定位偏差",
+     "score": 0.47989949584007263,
+     "iou": 0.013513513513513514,
+     "type": "scratch_head"
+    }
+   ],
+   "n": 159
+  }
+ ],
+ "D03": [
+  {
+   "metrics": {
+    "accuracy": 0.99375,
+    "precision": 1.0,
+    "recall": 0.9875,
+    "F1": 0.9937106918238994,
+    "AUROC": 0.9996875,
+    "AUPRC": 0.9996951219512196,
+    "matrix": [
+     [
+      80,
+      0
+     ],
+     [
+      1,
+      79
+     ]
+    ]
+   },
+   "bad": [
+    {
+     "id": "D03_00191",
+     "reason": "漏检",
+     "score": 0.1463291749779293,
+     "iou": null,
+     "type": "def_front"
+    }
+   ],
+   "n": 160
+  },
+  {
+   "metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "F1": 1.0,
+    "AUROC": 1.0,
+    "AUPRC": 1.0,
+    "matrix": [
+     [
+      80,
+      0
+     ],
+     [
+      0,
+      80
+     ]
+    ]
+   },
+   "bad": [],
+   "n": 160
+  }
+ ]
+}

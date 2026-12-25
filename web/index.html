@@ -1,10 +1,152 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>视衡 · 视觉质检工作台</title><link rel="stylesheet" href="/web/style.css">
-<header><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="2.5"><path d="M3 13V4H12M24 4H33V13M3 23V32H12M24 32H33V23"/><path d="M6 18Q18 3 30 18Q18 33 6 18Z"/><circle cx="18" cy="18" r="3" fill="#66e0ff"/></svg>视衡<span>视觉质检工作台</span></div><div class="grow"></div><small id="online">连接中</small><a href="/docs" target="_blank">接口文档 ↗</a></header>
-<main><aside><label>视觉检测</label><nav></nav><label>评估与追溯</label><button id="reports">模型对比</button><button id="records">检测记录</button><footer>工单 03-1<br>VISION INSPECTION</footer></aside>
-<article><div class="bar"><div><h1></h1><small id="sub"></small></div><div class="grow"></div><div id="actions"><select id="version"><option value="true">增强模型</option><option value="false">工单 02 基线</option></select><button id="upload">上传图片</button><input type="file" hidden id="file" accept="image/*"><button class="primary" id="run">开始检测</button></div></div>
-<div id="msg" hidden></div><section id="cal" hidden>
-<form id="setup" class="card"><h3>01　相机标定</h3><p>上传同分辨率、不同姿态的棋盘照片 6–30 张</p><input type="file" name="files" accept="image/*" multiple required><div class="fields"><label>内角点列数<input name="cols" type="number" value="9"></label><label>内角点行数<input name="rows" type="number" value="6"></label><label>格边长 mm<input name="step" required type="number" step="any"></label></div><input name="source" placeholder="标定板编号与尺寸依据" required><button>计算标定参数</button><pre id="params"></pre></form>
-<form id="geometry" class="card"><h3>02　尺寸与公差</h3><p>上传与棋盘共面的目标，校正后在图上拖框。</p><button id="preview" type="button">校正预览</button><input name="roi" placeholder="x,y,宽,高"><select name="item"><option value="length">长度</option><option value="diameter">直径</option><option value="hole">孔径</option><option value="spacing">双圆中心距</option></select><select name="dark"><option value="true">深色目标</option><option value="false">浅色目标</option></select><div class="fields"><label>实测真值 mm<input name="reference" type="number" step="any"></label><label>公差下限 mm<input name="low" type="number" step="any"></label><label>公差上限 mm<input name="high" type="number" step="any"></label></div><input name="source" placeholder="量具编号、标准件或证书编号"></form></section>
-<div id="workspace"><section class="grid"><div class="card view"><div class="row"><b>图像视窗</b><div class="grow"></div><div class="switch"><button id="orig">原图</button><button id="marked" class="on">检测结果</button></div><button id="full" title="全屏">⛶</button></div><div id="stage"><div id="frame"><img id="image" draggable="false"><div id="box" hidden></div></div><span id="loading" hidden>模型推理中…</span></div><div class="row foot"><code id="sid"></code><div class="grow"></div><code id="size"></code></div></div>
-<div class="card result"><div class="row"><b>检测结果</b><div class="grow"></div><button id="save">导出 JSON</button></div><div id="details"></div></div></section>
-<div class="card" id="strip"><div class="row"><b>黄金样本</b><small id="count"></small><div class="grow"></div><button id="prev">‹</button><button id="next">›</button></div><div id="thumbs"></div></div></div><div id="extra" hidden></div></article></main><script src="/web/app.js"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>视衡 · 视觉质检工作台</title
+  ><link rel="stylesheet" href="/web/style.css" />
+  <header>
+    <div class="brand">
+      <svg
+        width="35"
+        height="35"
+        viewBox="0 0 36 36"
+        fill="none"
+        stroke="white"
+        stroke-width="2.5"
+      >
+        <path d="M3 13V4H12M24 4H33V13M3 23V32H12M24 32H33V23" />
+        <path d="M6 18Q18 3 30 18Q18 33 6 18Z" />
+        <circle cx="18" cy="18" r="3" fill="#66e0ff" /></svg
+      >视衡<span>视觉质检工作台</span>
+    </div>
+    <div class="grow"></div>
+    <small id="online">连接中</small
+    ><a href="/docs" target="_blank">接口文档 ↗</a>
+  </header>
+  <main>
+    <aside>
+      <label>视觉检测</label>
+      <nav></nav>
+      <label>评估与追溯</label><button id="reports">模型对比</button
+      ><button id="records">检测记录</button>
+      <footer>工单 03-1<br />VISION INSPECTION</footer>
+    </aside>
+    <article>
+      <div class="bar">
+        <div>
+          <h1></h1>
+          <small id="sub"></small>
+        </div>
+        <div class="grow"></div>
+        <div id="actions">
+          <select id="version">
+            <option value="true">增强模型</option>
+            <option value="false">工单 02 基线</option></select
+          ><button id="upload">上传图片</button
+          ><input type="file" hidden id="file" accept="image/*" /><button
+            class="primary"
+            id="run"
+          >
+            开始检测
+          </button>
+        </div>
+      </div>
+      <div id="msg" hidden></div>
+      <section id="cal" hidden>
+        <form id="setup" class="card">
+          <h3>01　相机标定</h3>
+          <p>上传同分辨率、不同姿态的棋盘照片 6–30 张</p>
+          <input type="file" name="files" accept="image/*" multiple required />
+          <div class="fields">
+            <label
+              >内角点列数<input name="cols" type="number" value="9" /></label
+            ><label
+              >内角点行数<input name="rows" type="number" value="6" /></label
+            ><label
+              >格边长 mm<input name="step" required type="number" step="any"
+            /></label>
+          </div>
+          <input
+            name="source"
+            placeholder="标定板编号与尺寸依据"
+            required
+          /><button>计算标定参数</button>
+          <pre id="params"></pre>
+        </form>
+        <form id="geometry" class="card">
+          <h3>02　尺寸与公差</h3>
+          <p>上传与棋盘共面的目标，校正后在图上拖框。</p>
+          <button id="preview" type="button">校正预览</button
+          ><input name="roi" placeholder="x,y,宽,高" /><select name="item">
+            <option value="length">长度</option>
+            <option value="diameter">直径</option>
+            <option value="hole">孔径</option>
+            <option value="spacing">双圆中心距</option></select
+          ><select name="dark">
+            <option value="true">深色目标</option>
+            <option value="false">浅色目标</option>
+          </select>
+          <div class="fields">
+            <label
+              >实测真值 mm<input
+                name="reference"
+                type="number"
+                step="any" /></label
+            ><label
+              >公差下限 mm<input name="low" type="number" step="any" /></label
+            ><label
+              >公差上限 mm<input name="high" type="number" step="any"
+            /></label>
+          </div>
+          <input name="source" placeholder="量具编号、标准件或证书编号" />
+        </form>
+      </section>
+      <div id="workspace">
+        <section class="grid">
+          <div class="card view">
+            <div class="row">
+              <b>图像视窗</b>
+              <div class="grow"></div>
+              <div class="switch">
+                <button id="orig">原图</button
+                ><button id="marked" class="on">检测结果</button>
+              </div>
+              <button id="full" title="全屏">⛶</button>
+            </div>
+            <div id="stage">
+              <div id="frame">
+                <img id="image" draggable="false" />
+                <div id="box" hidden></div>
+              </div>
+              <span id="loading" hidden>模型推理中…</span>
+            </div>
+            <div class="row foot">
+              <code id="sid"></code>
+              <div class="grow"></div>
+              <code id="size"></code>
+            </div>
+          </div>
+          <div class="card result">
+            <div class="row">
+              <b>检测结果</b>
+              <div class="grow"></div>
+              <button id="save">导出 JSON</button>
+            </div>
+            <div id="details"></div>
+          </div>
+        </section>
+        <div class="card" id="strip">
+          <div class="row">
+            <b>黄金样本</b><small id="count"></small>
+            <div class="grow"></div>
+            <button id="prev">‹</button><button id="next">›</button>
+          </div>
+          <div id="thumbs"></div>
+        </div>
+      </div>
+      <div id="extra" hidden></div>
+    </article>
+  </main>
+  <script src="/web/app.js"></script>
+</html>
