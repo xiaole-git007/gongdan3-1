@@ -106,9 +106,9 @@ def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:
                 r.update(anomaly_score=q,explanation='PatchCore 异常响应，非人工标注')
             else:
                 scores,maps=cast.predict([a],opt)
-                q=float(scores[0]);t=.5
+                q=float(scores[0]);t=cast.threshold(opt)
                 heat=maps[0]/max(float(maps[0].max()),1e-8)
-                r.update(confidence=max(q,1-q),explanation='Grad-CAM 仅解释模型关注区域，非缺陷分割')
+                r.update(confidence=q if q>=t else 1-q,explanation='Grad-CAM 仅解释模型关注区域，非缺陷分割')
             color=cv2.applyColorMap(np.uint8(cv2.resize(heat,a.shape[1::-1])*255),cv2.COLORMAP_TURBO)
             v=cv2.addWeighted(a,.55,color,.45,0)
             r.update(status='NG' if q>=t else 'OK',threshold=t,heatmap=write_image(uid+'-heat.png',color))
@@ -123,3 +123,4 @@ def inspect(dataset_id:Literal['D01','D02','D03','MEASURE']=Form(...),sample_id:
     resp=Response(sample_id=sample_id,dataset_id=d,model_version=version,inspection_result=r,elapsed_ms=round((time.perf_counter()-start)*1000,1))
     dump(out/(uid+'.json'),resp.model_dump())
     return resp
+

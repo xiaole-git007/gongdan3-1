@@ -26,7 +26,7 @@ def run(d,opt):
                 a.update(heat=str(path),score=float(h.max()),pred=int(h.max()>=t),threshold=t,mask_iou=float(iou))
         else:
             for a,q in zip(chunk,cast.predict(images,opt)[0]):
-                a.update(score=float(q),pred=int(q>=.5),threshold=.5)
+                a.update(score=float(q),pred=int(q>=cast.threshold(opt)),threshold=cast.threshold(opt))
     dump(folder/'pred.json',rows)
     return rows
 
@@ -68,3 +68,4 @@ if __name__=='__main__':
             print(d,opt,summary['metrics'],flush=True)
             report[d].append(summary)
             dump(Path('docs/report.json'),report)
+

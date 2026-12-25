@@ -28,7 +28,12 @@ def predict(images,opt):
     scores=expit(a.mean((2,3)).cpu().numpy()@w+b)
     # For GAP + linear logit the channel gradient is w / (H*W).
     cam=(a*torch.tensor(w,device=device,dtype=a.dtype)[None,:,None,None]).mean(1)
-    sign=torch.tensor(np.where(scores>=.5,1.,-1.),device=device)
+    sign=torch.tensor(np.where(scores>=threshold(opt),1.,-1.),device=device)
     return scores,(cam*sign[:,None,None]).relu().cpu().numpy()
 
 if __name__=='__main__':train()
+
+def threshold(opt):
+    from src.prepare import json,Path
+    return json.loads(Path("configs/casting/threshold.json").read_text())["threshold"] if opt else .5
+
